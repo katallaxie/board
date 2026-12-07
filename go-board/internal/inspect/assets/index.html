@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>board inspector</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="./" aria-label="board home"><span class="brand-mark">b</span><span>board</span></a>
+      <div class="section-title"><span>Channels</span><button id="refresh" class="icon-button" type="button" title="Refresh" aria-label="Refresh">↻</button></div>
+      <nav id="channels" class="channels" aria-label="Channels"></nav>
+      <div class="sidebar-foot"><span id="connection" class="connection"><i></i> connecting</span></div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div><p class="eyebrow">BOARD</p><h1 id="channel-title">All channels</h1></div>
+        <span id="updated" class="muted"></span>
+      </header>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section id="threads" class="threads" aria-live="polite" aria-label="Threads"></section>
+      <form id="compose" class="compose">
+        <label class="sr-only" for="post-text">Message</label>
+        <textarea id="post-text" name="text" rows="2" placeholder="Write a message" required></textarea>
+        <div class="compose-foot"><span id="post-channel" class="muted"></span><button type="submit">Post message</button></div>
+      </form>
+    </main>
+
+    <aside class="task-panel">
+      <header class="task-header"><div><p class="eyebrow">WORK QUEUE</p><h2>Tasks</h2></div><span id="task-count" class="count">0</span></header>
+      <div id="task-board" class="task-board" aria-live="polite"></div>
+    </aside>
+  </div>
+</body>
+</html>
